@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Головна сторінка
+{% endblock%}
+
+{% block body %}
+<header class="hero">
+    <div class="hero-content">
+      <h1>Ласкаво просимо на Турнірну платформу</h1>
+      <p>Місце, де команди змагаються, журі оцінює, а організатори створюють нові виклики!</p>
+      <a href="{{ url_for('signup') }}" class="btn">Приєднатися</a>
+      <a href="{{ url_for('login') }}" class="btn btn-secondary">Увійти</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Активні турніри</h2>
+      <div class="cards">
+        {% for t in active_tournaments %}
+          <div class="card">
+            <h3>{{ t.name }}</h3>
+            <p>{{ t.description }}</p>
+            <span class="status">Реєстрація відкрита</span>
+          </div>
+        {% else %}
+          <p>Немає активних турнірів</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Запущені турніри</h2>
+      <div class="cards">
+        {% for t in running_tournaments %}
+          <div class="card">
+            <h3>{{ t.name }}</h3>
+            <p>{{ t.description }}</p>
+            <span class="status running">Триває</span>
+          </div>
+        {% else %}
+          <p>Немає запущених турнірів</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Завершені турніри</h2>
+      <div class="cards">
+        {% for t in finished_tournaments %}
+          <div class="card">
+            <h3>{{ t.name }}</h3>
+            <p>{{ t.description }}</p>
+            <span class="status finished">Завершено</span>
+          </div>
+        {% else %}
+          <p>Немає завершених турнірів</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if team_submissions %}
+    <section>
+      <h2>Ваші сабміти</h2>
+      <ul>
+        {% for s in team_submissions %}
+          <li>Турнір #{{ s.tournament_id }} — {{ s.status }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Турнірна платформа. Всі права захищені.</p>
+  </footer>
+</body>
+{% endblock %}

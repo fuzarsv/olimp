@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% block title %}
+SignUp
+{% endblock %}
+
+{% block content %}
+
+{% endblock %}
+
+{% block body %}
+<form method="post">
+  <input type="text" name="username" placeholder="Ім’я" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Пароль" required>
+
+  <select name="role" required onchange="toggleAccessCode(this.value)">
+    <option value="Team">Team</option>
+    <option value="Jury">Jury</option>
+    <option value="Organizer">Organizer</option>
+    <option value="Admin">Admin</option>
+  </select>
+
+  <div id="accessCodeBlock" style="display:none;">
+    <input type="text" name="access_code" placeholder="Код доступу">
+  </div>
+
+  <button type="submit">Зареєструватися</button>
+</form>
+
+<script>
+function toggleAccessCode(role) {
+  const block = document.getElementById("accessCodeBlock");
+  if (role === "Admin" || role === "Jury" || role === "Organizer") {
+    block.style.display = "block";
+  } else {
+    block.style.display = "none";
+  }
+}
+
+{% endblock %}

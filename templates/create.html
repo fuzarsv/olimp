@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}
+Додавання записів
+{% endblock %}
+
+{% block body %}
+<h1>Додавання записів</h1>
+<div class="container mt-4">
+  <h1>Створити новий турнір</h1>
+  <form method="post" action="{{ url_for('create') }}">
+    <!-- Назва -->
+    <div class="mb-3">
+      <label for="title" class="form-label">Назва турніру</label>
+      <input type="text" class="form-control" id="title" name="title" placeholder="Введіть назву" required>
+    </div>
+
+    <!-- Опис -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Опис</label>
+      <textarea class="form-control" id="description" name="description" rows="3" placeholder="Опишіть турнір" required></textarea>
+    </div>
+
+    <!-- Статус -->
+    <div class="mb-3">
+      <label for="status" class="form-label">Статус</label>
+      <select class="form-select" id="status" name="status" required>
+        <option value="Draft">Draft</option>
+        <option value="Registration">Registration</option>
+        <option value="Running">Running</option>
+        <option value="Finished">Finished</option>
+      </select>
+    </div>
+
+    <!-- Кнопка -->
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+  </form>
+</div>
+
+{% endblock %}

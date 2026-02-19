@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}
+admin
+{% endblock %}
+
+{% block body %}
+ <div class="container">
+    <h1>Адмін-панель</h1>
+    <p>Вітаю, {{ current_user.username }}! Ваша роль: {{ current_user.role }}</p>
+
+    <h2>Список турнірів</h2>
+    {% if tournaments %}
+      <table>
+        <thead>
+          <tr>
+            <th>Назва</th>
+            <th>Опис</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tournament in tournaments %}
+            <tr>
+              <td>{{ tournament.name }}</td>
+              <td>{{ tournament.description }}</td>
+              <td>{{ tournament.status }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Поки що немає створених турнірів.</p>
+    {% endif %}
+
+    <h2>Створити новий турнір</h2>
+    <form method="post" action="{{ url_for('create') }}">
+      <input type="text" name="name" placeholder="Назва турніру" required>
+      <textarea name="description" placeholder="Опис / правила" required></textarea>
+      <input type="date" name="start_date" placeholder="Дата старту">
+      <input type="datetime-local" name="reg_start" placeholder="Початок реєстрації">
+      <input type="datetime-local" name="reg_end" placeholder="Завершення реєстрації">
+      <input type="number" name="max_teams" placeholder="Максимальна кількість команд">
+      <input type="number" name="rounds" placeholder="Кількість раундів" value="1" min="1">
+      <select name="status">
+        <option value="Draft">Draft</option>
+        <option value="Registration">Registration</option>
+        <option value="Running">Running</option>
+        <option value="Finished">Finished</option>
+      </select>
+      <button type="submit">Створити турнір</button>
+    </form>
+  </div>
+
+{% endblock %}

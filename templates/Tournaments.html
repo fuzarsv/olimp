@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Сторінка о нас
+{% endblock%}
+
+{% block body %}
+<h1> Турніри</h1>
+<div class="container mt-4">
+  <h1>Список турнірів</h1>
+  <div class="row">
+    {% for t in tournaments %}
+    <div class="col-md-4">
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ t.name }}</h5>
+          <p class="card-text">{{ t.description }}</p>
+          <span class="badge bg-info">{{ t.status }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+{% endblock %}

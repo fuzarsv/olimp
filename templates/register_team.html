@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}
+register_team
+{% endblock %}
+
+{% block content %}
+
+{% endblock %}
+
+{% block body %}
+<h1>register_team</h1>
+<div class="container mt-4">
+  <h1>Реєстрація команди</h1>
+  <form method="post" action="{{ url_for('register_team') }}">
+    <div class="mb-3">
+      <label for="team_name" class="form-label">Назва команди</label>
+      <input type="text" class="form-control" id="team_name" name="team_name" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="members" class="form-label">Учасники (через кому)</label>
+      <input type="text" class="form-control" id="members" name="members" placeholder="Іван, Марія, Петро" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Зареєструвати</button>
+  </form>
+</div>
+{% endblock %}
